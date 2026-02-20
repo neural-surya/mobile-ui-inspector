@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile UI Inspector</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Setup Screen ─────────────────────────────────────────────────────── -->
+  <div id="setup-screen">
+    <div class="setup-inner">
+      <div class="setup-logo">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#40a5ff" stroke-width="1.5">
+          <rect x="5" y="2" width="14" height="20" rx="2"/>
+          <circle cx="12" cy="18" r="1"/>
+        </svg>
+      </div>
+      <h1>Mobile UI Inspector</h1>
+      <p class="setup-subtitle">Mirror and inspect Android &amp; iOS device screens from your browser</p>
+
+      <div class="device-list-card">
+        <div class="device-list-header">
+          <span class="device-list-title">Connected Devices</span>
+          <button id="refresh-btn" class="icon-btn" title="Refresh">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.6"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+        <div id="device-list">
+          <div class="state-msg">Scanning for devices&hellip;</div>
+        </div>
+      </div>
+
+      <div class="setup-footer">
+        <span class="badge-android">Android</span> requires USB Debugging enabled &nbsp;|&nbsp;
+        <span class="badge-ios">iOS</span> requires idb + booted simulator or connected device
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Mirror Screen ────────────────────────────────────────────────────── -->
+  <div id="mirror-screen" style="display:none">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#40a5ff" stroke-width="1.5" style="flex-shrink:0">
+          <rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/>
+        </svg>
+        <span class="toolbar-title">Mobile UI Inspector</span>
+        <span id="device-platform-badge" class="platform-badge"></span>
+        <span id="device-badge" class="device-badge"></span>
+      </div>
+
+      <div class="toolbar-center">
+        <div class="mode-toggle">
+          <button id="mode-explore" class="mode-btn active" title="Hover to inspect elements">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Explore
+          </button>
+          <button id="mode-action" class="mode-btn" title="Interact with the device">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 3l14 9-14 9V3z"/>
+            </svg>
+            Action
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="refresh-dump-btn" class="icon-btn sm" title="Refresh element tree">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.6"/>
+          </svg>
+          Refresh UI
+        </button>
+        <button id="disconnect-btn" class="disconnect-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+          Disconnect
+        </button>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+
+      <!-- Screen area -->
+      <div class="screen-area" id="screen-area">
+        <div id="screen-container" class="screen-container">
+          <canvas id="screenCanvas"></canvas>
+          <canvas id="overlayCanvas"></canvas>
+          <div id="no-frame-overlay" class="no-frame-overlay">
+            <div class="spinner"></div>
+            <p id="no-frame-msg">Waiting for frames&hellip;</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Properties panel -->
+      <div class="props-panel">
+        <div class="props-header">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#40a5ff" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Element Inspector
+        </div>
+        <div id="props-content" class="props-content">
+          <div class="props-empty">Hover over an element in<br>Explore mode to inspect it</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Status bar -->
+    <div class="status-bar">
+      <span id="status-mode" class="status-chip explore">EXPLORE</span>
+      <span id="status-elements" class="status-item">0 elements</span>
+      <span id="status-resolution" class="status-item"></span>
+      <span class="status-spacer"></span>
+      <span id="status-cursor" class="status-item mono"></span>
+      <span id="status-dump" class="status-item"></span>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
