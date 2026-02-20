@@ -311,3 +311,11 @@ Browser ←──WebSocket──── server.js ────► adb screencap  
 | iOS bridge | `idb` + `idb_companion`, `xcrun simctl` |
 | Frontend | Vanilla JS, HTML5 Canvas, CSS |
 | Packaging | npm |
+<img width="1315" height="816" alt="Screenshot 2026-02-20 at 1 37 02 PM" src="https://github.com/user-attachments/assets/86f9bd73-0536-4755-95d4-18985fcdacc3" />
+
+<img width="1321" height="809" alt="Screenshot 2026-02-20 at 1 37 45 PM" src="https://github.com/user-attachments/assets/9d99bdd7-286e-40c2-b221-fb545eca0cbf" />
+
+<img width="1318" height="807" alt="Screenshot 2026-02-20 at 1 38 25 PM" src="https://github.com/user-attachments/assets/c22da368-6128-4b49-a9a4-27738aedac77" />
+
+
+
